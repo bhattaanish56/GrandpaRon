@@ -883,10 +883,16 @@ button {
     inset: 0;
 
     background:
-        url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2200&q=85")
+        url("assets/a-optimized.webp")
         center / cover;
 
     z-index: -5;
+}
+
+@media (max-width: 640px) {
+    .hero-fallback {
+        background-image: url("assets/a-mobile.webp");
+    }
 }
 
 
@@ -1524,8 +1530,15 @@ button {
     color: white;
 
     background:
-        url("assets/a.jpg")
+        url("assets/a-optimized.webp")
         center / cover;
+}
+
+@media (max-width: 640px) {
+    .final-cta {
+        background-image: url("assets/a-mobile.webp");
+    }
+}
 }
 
 
@@ -2079,6 +2092,12 @@ img[loading="lazy"].loaded {
     }
 }
 
+@media (max-width: 650px) {
+    .video-page-hero {
+        background-image: url("assets/outdoor-mobile.webp") !important;
+    }
+}
+
 /* =========================================
    SKILLS PAGE FIX
 ========================================= */
@@ -2173,7 +2192,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.92),
             rgba(14, 40, 30, 0.35)
         ),
-        url("assets/campfire-forest.jpg")
+        url("assets/campfire-forest.webp")
         center/cover no-repeat;
     color: white;
 }
@@ -2206,7 +2225,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.88),
             rgba(14, 40, 30, 0.2)
         ),
-        url("assets/grandpa-hunting.png")
+        url("assets/grandpa-hunting.webp")
         75% 40%/cover no-repeat;
 }
 
@@ -2236,7 +2255,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.92),
             rgba(14, 40, 30, 0.35)
         ),
-        url("assets/campfire-forest.jpg")
+        url("assets/campfire-forest.webp")
         center/cover no-repeat;
 }
 
@@ -2264,7 +2283,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.9),
             rgba(14, 40, 30, 0.25)
         ),
-        url("assets/camping-hero.jpg")
+        url("assets/camping-hero.webp")
         center/cover no-repeat;
 }
 
@@ -2292,7 +2311,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.88),
             rgba(14, 40, 30, 0.3)
         ),
-        url("assets/fishing-hero.jpg")
+        url("assets/fishing-hero.webp")
         center/cover no-repeat;
 }
 
@@ -2692,12 +2711,35 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, .82),
             rgba(14, 40, 30, .25)
         ),
-        url("assets/main.jpg");
+        url("assets/main.webp");
 
     background-size: cover;
     background-position: center;
 
     padding: 120px 20px 70px;
+}
+
+/* Skills page hero with responsive image */
+.video-page-hero.skills-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(14, 40, 30, .82),
+            rgba(14, 40, 30, .25)
+        ),
+        url("assets/outdoor-optimized.webp");
+}
+
+@media (max-width: 640px) {
+    .video-page-hero.skills-hero {
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(14, 40, 30, .82),
+                rgba(14, 40, 30, .25)
+            ),
+            url("assets/outdoor-mobile.webp");
+    }
 }
 
 .video-hero-content {
@@ -3150,7 +3192,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, .82),
             rgba(14, 40, 30, .25)
         ),
-        url("assets/main.jpg");
+        url("assets/main.webp");
 
     background-size: cover;
     background-position: center;
@@ -3477,7 +3519,7 @@ img[loading="lazy"].loaded {
             rgba(14,40,30,.78),
             rgba(14,40,30,.25)
         ),
-        url("assets/one.jpg");
+        url("assets/one.webp");
 
     background-size: cover;
     background-position: center;
@@ -3560,7 +3602,7 @@ img[loading="lazy"].loaded {
 
 .about-intro-grid::before {
     content: '';
-    background: url('assets/ron-couple-canoe.jpeg') center 35%/cover no-repeat;
+    background: url('assets/ron-couple-canoe.webp') center 35%/cover no-repeat;
     height: 600px;
     grid-column: 1;
     border-radius: 8px;
@@ -3965,7 +4007,7 @@ img[loading="lazy"].loaded {
             rgba(14, 40, 30, 0.20) 70%,
             rgba(14, 40, 30, 0.12) 100%
         ),
-        url("assets/grandpa-gear-hero.png");
+        url("assets/grandpa-gear-hero.webp");
 
     background-size: cover;
     background-position: center 20%;

@@ -3,7 +3,7 @@
 const VIDEO_LIBRARY = [
     {
         id: 'iys_pmJSp9M',
-        title: 'Video',
+        title: 'A Day on the Water - Grandpa Ron Adventures',
         category: 'adventure',
         categoryLabel: 'Adventure',
         source: 'youtube',
@@ -11,7 +11,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: '6FJ-kY7TNA0',
-        title: 'Video',
+        title: 'Fishing Basics with Grandpa Ron',
         category: 'tutorial',
         categoryLabel: 'Tutorial',
         source: 'youtube',
@@ -19,7 +19,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: 'nQdXp6HKKik',
-        title: 'Video',
+        title: 'Camping Essentials',
         category: 'tutorial',
         categoryLabel: 'Tutorial',
         source: 'youtube',
@@ -27,7 +27,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: 'ZgSdKNi6LTU',
-        title: 'Video',
+        title: 'Hunting Fundamentals',
         category: 'tutorial',
         categoryLabel: 'Tutorial',
         source: 'youtube',
@@ -35,7 +35,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: 'U_LlX4t0A9I',
-        title: 'Video',
+        title: 'Fire Building Techniques',
         category: 'tutorial',
         categoryLabel: 'Tutorial',
         source: 'youtube',
@@ -43,7 +43,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: 'FtdIcmgfy_w',
-        title: 'Video',
+        title: 'Quick Tips - Outdoor Skills',
         category: 'short',
         categoryLabel: 'Short Clip',
         source: 'youtube',
@@ -51,7 +51,7 @@ const VIDEO_LIBRARY = [
     },
     {
         id: 'p9yaDeStS7A',
-        title: 'Video',
+        title: 'Behind the Adventures',
         category: 'short',
         categoryLabel: 'Short Clip',
         source: 'youtube',
@@ -70,41 +70,18 @@ const VIDEOS = {
     extra2: 'p9yaDeStS7A'
 };
 
-/* ================= VIDEO TITLE FETCHING ================= */
+/* ================= VIDEO TITLE (derived from VIDEO_LIBRARY) ================= */
 
-const videoTitleCache = {};
+// Build fast lookup map from VIDEO_LIBRARY
+const VIDEO_TITLE_MAP = new Map(VIDEO_LIBRARY.map(v => [v.id, v.title]));
 
-async function fetchYouTubeTitle(videoId) {
-    if (videoTitleCache[videoId]) {
-        return videoTitleCache[videoId];
-    }
-
-    try {
-        const response = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
-        if (response.ok) {
-            const data = await response.json();
-            videoTitleCache[videoId] = data.title;
-            return data.title;
-        }
-    } catch (error) {
-        console.warn(`Could not fetch title for video ${videoId}:`, error);
-    }
-    return null;
-}
-
-async function enrichVideoWithMetadata(video) {
-    if (video.source === 'youtube') {
-        const actualTitle = await fetchYouTubeTitle(video.id);
-        if (actualTitle) {
-            return { ...video, title: actualTitle };
-        }
-    }
-    return video;
+function getVideoTitle(videoId) {
+    return VIDEO_TITLE_MAP.get(videoId) || videoId;
 }
 
 /* ================= FEATURED VIDEO METADATA ================= */
 
-async function updateFeaturedVideoMetadata() {
+function updateFeaturedVideoMetadata() {
     const container = document.querySelector('.featured .youtube-embed-container');
     const titleElement = document.getElementById('featured-video-title');
     const thumbnailElement = container?.querySelector('.youtube-thumbnail');
@@ -119,7 +96,8 @@ async function updateFeaturedVideoMetadata() {
         thumbnailElement.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
     }
 
-    const title = await fetchYouTubeTitle(videoId);
+    // Use pre-generated metadata (synchronous)
+    const title = getVideoTitle(videoId);
     if (title) {
         titleElement.textContent = title;
         titleElement.setAttribute('title', title);
@@ -463,9 +441,28 @@ if (searchButton && navbar) {
     let selectedIndex = -1;
     let currentFilter = 'all';
 
+    // Lazy-load Fuse.js on first search interaction
+    let fuseLoaded = false;
+
+    async function ensureFuseLoaded() {
+        if (fuseLoaded) return;
+        if (typeof Fuse !== 'undefined') {
+            fuseLoaded = true;
+            return;
+        }
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/fuse.js@6.6.2';
+            script.onload = () => { fuseLoaded = true; resolve(); };
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+
     // Toggle search (mobile) or open (desktop)
-    searchButton.addEventListener('click', (e) => {
+    searchButton.addEventListener('click', async (e) => {
         e.stopPropagation();
+        await ensureFuseLoaded();
         if (navbar.classList.contains('search-active')) {
             closeSearch();
         } else {
@@ -570,7 +567,14 @@ if (searchButton && navbar) {
     }
 
     // Live search
-    searchInput.addEventListener('input', (e) => {
+    let inputHandlerAttached = false;
+    searchInput.addEventListener('input', async (e) => {
+        // Ensure Fuse is loaded when user starts typing
+        if (!inputHandlerAttached) {
+            inputHandlerAttached = true;
+            await ensureFuseLoaded();
+        }
+
         const query = e.target.value;
         if (query.trim().length < 2) {
             if (searchDropdown) searchDropdown.innerHTML = '';
@@ -830,7 +834,7 @@ function renderVideoCard(video) {
 
 let currentRenderToken = 0;
 
-async function renderVideoLibrary(filter = 'all') {
+function renderVideoLibrary(filter = 'all') {
     const grid = document.querySelector('.video-library-grid');
     if (!grid) return;
 
@@ -840,27 +844,8 @@ async function renderVideoLibrary(filter = 'all') {
         ? VIDEO_LIBRARY
         : VIDEO_LIBRARY.filter(v => v.category === filter);
 
-    // Render with fallback titles immediately
+    // Render with pre-generated titles immediately (no network requests)
     grid.innerHTML = filtered.map(renderVideoCard).join('');
-
-    // Fetch actual titles and update only text elements (preserve thumbnails and event handlers)
-    const enriched = await Promise.all(filtered.map(enrichVideoWithMetadata));
-    if (renderToken === currentRenderToken) {
-        const cards = grid.querySelectorAll('.library-video-card');
-        enriched.forEach((video, index) => {
-            if (cards[index]) {
-                const h3 = cards[index].querySelector('h3');
-                if (h3 && video.title !== 'Video') {
-                    h3.textContent = video.title;
-                }
-                // Update aria-label on play button
-                const playButton = cards[index].querySelector('.youtube-play-button-small');
-                if (playButton && video.title !== 'Video') {
-                    playButton.setAttribute('aria-label', `Play ${video.title}`);
-                }
-            }
-        });
-    }
 }
 
 // Initialize video filters
