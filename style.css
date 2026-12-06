@@ -1548,23 +1548,25 @@ button {
         background-image: url("assets/a-mobile.webp");
     }
 }
-}
 
 
 .final-cta-overlay {
     position: absolute;
     inset: 0;
+    z-index: 1;
 
     background: linear-gradient(
         to bottom,
-        rgba(13, 38, 28, 0.65),
-        rgba(13, 38, 28, 0.72)
+        rgba(13, 38, 28, 0.92) 0%,
+        rgba(13, 38, 28, 0.88) 50%,
+        rgba(13, 38, 28, 0.82) 100%
     );
 }
 
 
 .final-cta-content {
     position: relative;
+    z-index: 2;
 
     max-width: 900px;
 
@@ -1572,42 +1574,42 @@ button {
 }
 
 .final-cta-content .eyebrow {
-    color: #d8c9ad;
+    color: #e0d5c4;
 
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
 
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 
 .final-cta-content h2 {
     font-family: "Inria Serif", serif;
 
-    font-size: clamp(3rem, 6vw, 5rem);
+    font-size: clamp(2.4rem, 5vw, 4rem);
 
-    line-height: 1.05;
+    line-height: 1.08;
 
     font-weight: 500;
 
     letter-spacing: -0.02em;
 
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 
 .final-cta-content > p:not(.eyebrow):not(.final-cta-tagline) {
     max-width: 700px;
 
-    margin: 0 auto 40px;
+    margin: 0 auto 36px;
 
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.92);
 
     font-size: clamp(1rem, 1.5vw, 1.125rem);
 
-    line-height: 1.75;
+    line-height: 1.7;
 }
 
 .final-cta-content .light-button {
@@ -1617,9 +1619,9 @@ button {
 .final-cta-tagline {
     margin: 0;
 
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(255, 255, 255, 0.75);
 
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 
     font-style: italic;
 
