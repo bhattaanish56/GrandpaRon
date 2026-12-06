@@ -255,6 +255,7 @@ button {
     display: flex;
     align-items: center;
     gap: 22px;
+    justify-self: end;
 }
 
 
@@ -687,6 +688,14 @@ button {
 }
 
 @media(max-width: 1000px) {
+    .nav-container {
+        grid-template-columns: 1fr auto;
+    }
+
+    .nav-right {
+        gap: 16px;
+    }
+
     .search-container {
         position: absolute;
         right: 52px;
@@ -1853,6 +1862,11 @@ img[loading="lazy"].loaded {
         min-height: 360px;
         padding: 110px 20px 60px;
     }
+
+    /* About page: skills grid to 2 columns */
+    .about-skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 
@@ -2022,6 +2036,45 @@ img[loading="lazy"].loaded {
 
     .final-cta-tagline {
         font-size: 0.8125rem;
+    }
+
+    /* About page: values grid to single column */
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value {
+        border-right: none;
+        border-bottom: 1px solid #d4ccbb;
+        padding: 30px 0;
+    }
+
+    .about-value:not(:first-child) {
+        padding-left: 0;
+    }
+
+    .about-value:last-child {
+        border-bottom: none;
+    }
+
+    /* About page: skills grid to single column */
+    .about-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-skill {
+        height: 320px;
+    }
+}
+
+@media(max-width: 500px) {
+    /* About page: ensure values and skills grids stack on small screens */
+    .about-values-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .about-skills-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
