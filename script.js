@@ -2,8 +2,8 @@
 /* EDITABLE: Update video metadata here */
 const VIDEO_LIBRARY = [
     {
-        id: 'iys_pmJSp9M',
-        title: 'A Day on the Water - Grandpa Ron Adventures',
+        id: 'DH3Q20rsWjU',
+        title: 'Meet Grandpa Ron & Grandma Joy',
         category: 'adventure',
         categoryLabel: 'Adventure',
         source: 'youtube',
@@ -61,7 +61,7 @@ const VIDEO_LIBRARY = [
 
 // Legacy VIDEOS object for backward compatibility
 const VIDEOS = {
-    featured: 'iys_pmJSp9M',
+    featured: 'DH3Q20rsWjU',
     fishing: '6FJ-kY7TNA0',
     camping: 'nQdXp6HKKik',
     hunting: 'ZgSdKNi6LTU',
