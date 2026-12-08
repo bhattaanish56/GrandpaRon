@@ -76,13 +76,18 @@ const VIDEOS = {
 const VIDEO_TITLE_MAP = new Map(VIDEO_LIBRARY.map(v => [v.id, v.title]));
 
 function getVideoTitle(videoId) {
-    return VIDEO_TITLE_MAP.get(videoId) || videoId;
+    const title = VIDEO_TITLE_MAP.get(videoId);
+    if (!title) {
+        console.warn(`Video metadata missing for ID: ${videoId}`);
+        return 'Featured Video';
+    }
+    return title;
 }
 
 /* ================= FEATURED VIDEO METADATA ================= */
 
 function updateFeaturedVideoMetadata() {
-    const container = document.querySelector('.featured .youtube-embed-container');
+    const container = document.querySelector('.featured-media.youtube-embed-container');
     const titleElement = document.getElementById('featured-video-title');
     const thumbnailElement = container?.querySelector('.youtube-thumbnail');
 
